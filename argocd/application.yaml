@@ -9,8 +9,8 @@ spec:
 
   source:
     repoURL: "https://github.com/417buddy/gridstate-gitops.git"
-    targetRevision: main
-    path: k8s/region-a
+    targetRevision: project4-release
+    path: k8s/project4-region-a
 
   destination:
     server: "https://kubernetes.default.svc"
@@ -18,8 +18,9 @@ spec:
 
   syncPolicy:
     automated:
+      enabled: false
       selfHeal: true
-      prune: true
+      prune: false
 
     syncOptions:
       - CreateNamespace=false

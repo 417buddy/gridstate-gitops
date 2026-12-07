@@ -1,0 +1,41 @@
+PROJECT 4 — D5 DATASTORE BACKUP VERIFICATION
+
+Date: 2026-12-07
+Cluster: k3d-gridstate-region-a
+Datastore: Kine / SQLite
+Backup method: SQLite Online Backup API
+Source volume: 540a95f2cb7004038687c39a6362317bc4fdb7efaa1b3e6276f9ca5258058dde
+
+Backup file:
+region-a-kine-20261207T091628Z.sqlite
+
+Backup size:
+9,699,328 bytes
+
+SQLite page count:
+2368
+
+Journal mode at creation:
+wal
+
+Initial integrity check:
+ok
+
+Independent integrity check:
+ok
+
+Independent quick check:
+ok
+
+Independent page count:
+2368
+
+SHA-256:
+c8d8a7cec304eb4bf91a781e9b059ddcb7016c9ec9edb875c8490db1e61db9dd
+
+Verification result:
+PASS — consistent SQLite backup independently reopened and verified.
+
+Limitations:
+This verifies SQLite database integrity, not a full Kubernetes cluster restore.
+No K3s restart, datastore modification, or workload change was performed.

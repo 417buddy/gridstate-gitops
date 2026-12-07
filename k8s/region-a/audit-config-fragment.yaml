@@ -1,0 +1,28 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+
+files:
+  - description: "Region A Kubernetes API audit policy"
+    source: k8s/region-a/audit-policy.yaml
+    destination: /var/lib/rancher/k3s/server/audit-policy.yaml
+    nodeFilters:
+      - server:0
+
+options:
+  k3s:
+    extraArgs:
+      - arg: "--kube-apiserver-arg=audit-policy-file=/var/lib/rancher/k3s/server/audit-policy.yaml"
+        nodeFilters:
+          - server:0
+      - arg: "--kube-apiserver-arg=audit-log-path=/var/lib/rancher/k3s/server/logs/audit.log"
+        nodeFilters:
+          - server:0
+      - arg: "--kube-apiserver-arg=audit-log-maxage=7"
+        nodeFilters:
+          - server:0
+      - arg: "--kube-apiserver-arg=audit-log-maxbackup=5"
+        nodeFilters:
+          - server:0
+      - arg: "--kube-apiserver-arg=audit-log-maxsize=100"
+        nodeFilters:
+          - server:0

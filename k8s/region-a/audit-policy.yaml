@@ -1,0 +1,27 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+
+omitStages:
+  - RequestReceived
+
+rules:
+  # Exclude routine health and metrics probes.
+  - level: None
+    nonResourceURLs:
+      - /healthz
+      - /healthz/*
+      - /livez
+      - /livez/*
+      - /readyz
+      - /readyz/*
+      - /metrics
+
+  # Record Secret access metadata only; never record Secret contents.
+  - level: Metadata
+    resources:
+      - group: ""
+        resources:
+          - secrets
+
+  # Record metadata for all remaining API requests.
+  - level: Metadata

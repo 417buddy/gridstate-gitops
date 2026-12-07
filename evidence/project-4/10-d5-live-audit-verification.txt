@@ -1,0 +1,67 @@
+PROJECT 4 — D5 LIVE AUDIT VERIFICATION
+Date: 2026-12-07T12:41:06Z
+Cluster: k3d-gridstate-region-a
+
+========== API READINESS ==========
+ok
+========== NODE READINESS ==========
+NAME                              STATUS   ROLES           AGE   VERSION
+k3d-gridstate-region-a-agent-0    Ready    <none>          16d   v1.35.5+k3s1
+k3d-gridstate-region-a-agent-1    Ready    <none>          16d   v1.35.5+k3s1
+k3d-gridstate-region-a-server-0   Ready    control-plane   16d   v1.35.5+k3s1
+
+========== PERSISTENT K3S CONFIGURATION ==========
+lrwxrwxrwx 1 root root 43 Dec  7 11:51 /etc/rancher/k3s/config.yaml -> /var/lib/rancher/k3s/server/k3s-config.yaml
+--- configuration ---
+kube-apiserver-arg:
+  - "audit-policy-file=/var/lib/rancher/k3s/server/audit-policy.yaml"
+  - "audit-log-path=/var/lib/rancher/k3s/server/logs/audit.log"
+  - "audit-log-maxage=7"
+  - "audit-log-maxbackup=5"
+  - "audit-log-maxsize=100"
+
+========== AUDIT POLICY CHECKSUMS ==========
+Repository: 87ff1f065f72925017cb51927d3dc21a7959092f70255b0fa5b15e2c82185794  k8s/region-a/audit-policy.yaml
+Cluster:    87ff1f065f72925017cb51927d3dc21a7959092f70255b0fa5b15e2c82185794  /var/lib/rancher/k3s/server/audit-policy.yaml
+
+========== AUDIT POLICY ==========
+apiVersion: audit.k8s.io/v1
+kind: Policy
+
+omitStages:
+  - RequestReceived
+
+rules:
+  # Exclude routine health and metrics probes.
+  - level: None
+    nonResourceURLs:
+      - /healthz
+      - /healthz/*
+      - /livez
+      - /livez/*
+      - /readyz
+      - /readyz/*
+      - /metrics
+
+  # Record Secret access metadata only; never record Secret contents.
+  - level: Metadata
+    resources:
+      - group: ""
+        resources:
+          - secrets
+
+  # Record metadata for all remaining API requests.
+  - level: Metadata
+
+========== AUDIT LOG SECURITY ==========
+Log mode=600 owner=0:0 size=4600537
+Directory mode=700 owner=0:0
+
+========== AUDIT EVENT VALIDATION ==========
+API request: kubectl get nodes
+Audit level: Metadata
+Verb: list
+Resource: nodes
+Stage: ResponseComplete
+Request/response objects: absent
+Result: PASS
